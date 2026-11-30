@@ -13,7 +13,8 @@ let initialized = false;
 let wantPlay = false;
 let resumeOnVisible = false;
 
-let audio = null; // file mode
+const el = new Audio(); // created up front so a tap can unlock it before the song is ready
+let audio = null; // file mode (set to `el` once the song is ready)
 let player = null; // YouTube mode
 let ytReady = false;
 let fadeTimer = null;
@@ -74,9 +75,24 @@ async function findAudioFile() {
   return null;
 }
 
+// Browsers can only jump to `start` if the host answers Range requests (206).
+// Some hosts (e.g. Cloudflare Pages) send the whole file (200) instead, so the
+// song would begin at 0:00. In that case keep the full file in memory, where
+// seeking always works. "no-store" stops a cached copy from faking a 206.
+async function seekableUrl(url) {
+  try {
+    const res = await fetch(url, { headers: { Range: "bytes=0-1" }, cache: "no-store" });
+    if (res.status === 200) return URL.createObjectURL(await res.blob());
+  } catch {
+    /* fall back to streaming */
+  }
+  return url;
+}
+
 function setupFile(url) {
-  audio = new Audio(url);
-  audio.preload = "metadata"; // don't pull the whole track until the guest taps
+  audio = el;
+  audio.preload = "metadata"; // when streaming, don't pull the whole track until the guest taps
+  audio.src = url;
   audio.addEventListener("loadedmetadata", () => {
     if (audio.currentTime < cfg.start) audio.currentTime = cfg.start;
   });
@@ -94,8 +110,12 @@ export async function initMusic(hostEl) {
 
   const fileUrl = await findAudioFile();
   if (fileUrl) {
-    setupFile(fileUrl);
-    if (wantPlay) play(); // guest tapped before the check finished
+    setupFile(await seekableUrl(fileUrl));
+    if (wantPlay) {
+      // guest tapped before the song was ready
+      if (document.hidden) resumeOnVisible = true;
+      else play();
+    }
   } else if (cfg.youtubeId && hostEl) {
     loadYouTubeApi().then(() => {
       player = new window.YT.Player(hostEl, {
@@ -149,6 +169,8 @@ export function play() {
     audio.play().catch(() => setPlaying(false));
   } else if (ytReady) {
     startYouTube();
+  } else {
+    el.load(); // still loading: lets iPhones start the song later without another tap
   }
 }
 
