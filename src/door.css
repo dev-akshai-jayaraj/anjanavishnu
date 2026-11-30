@@ -1,0 +1,181 @@
+/* =========================================================
+   COVER — carved teak temple doors clad in brass
+   ========================================================= */
+.cover {
+  --pw: min(340px, 78vw);            /* plaque width */
+  --inset: clamp(12px, 2.2vw, 28px); /* door surround */
+  position: fixed; inset: 0; z-index: 100;
+  perspective: 2200px; perspective-origin: 50% 45%;
+  overflow: hidden;
+}
+.cover.is-open { pointer-events: none; }
+
+/* warm lamplight spilling through as the doors part */
+.cover__glow {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(40% 70% at 50% 50%, rgba(255, 214, 140, .85), rgba(232, 163, 58, .35) 45%, transparent 75%);
+}
+.cover.is-open .cover__glow { animation: doorGlow 2.3s ease-out forwards; }
+@keyframes doorGlow { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- door leaf ---------- */
+.door {
+  position: absolute; top: 0; bottom: 0; width: 50.5%; z-index: 1;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 6px, rgba(255, 214, 160, .035) 6px 8px, transparent 8px 23px),
+    linear-gradient(180deg, #4a2414, #33190c 55%, #251009);
+  box-shadow: inset 0 0 140px rgba(0, 0, 0, .6);
+  backface-visibility: hidden;
+  transition: transform 2s cubic-bezier(.6, 0, .2, 1), opacity .7s ease 1.4s;
+}
+.door--left { left: 0; transform-origin: left center; }
+.door--right { right: 0; transform-origin: right center; }
+/* temple doors swing inward */
+.cover.is-open .door--left { transform: rotateY(88deg); opacity: 0; }
+.cover.is-open .door--right { transform: rotateY(-88deg); opacity: 0; }
+
+.door__leaf {
+  position: absolute; inset: var(--inset);
+  display: flex; flex-direction: column; gap: clamp(12px, 1.8vw, 20px);
+  padding: clamp(10px, 1.5vw, 16px);
+  box-shadow:
+    0 0 0 2px #b98a35, 0 0 0 5px #24100a, 0 0 0 6px rgba(217, 180, 95, .55),
+    inset 0 0 0 1px rgba(241, 213, 138, .25), inset 0 0 40px rgba(0, 0, 0, .45);
+}
+.door--left .door__leaf { right: calc(var(--inset) * .6 + 9px); }
+.door--right .door__leaf { left: calc(var(--inset) * .6 + 9px); }
+
+/* ---------- carved panels ---------- */
+.door__panel {
+  position: relative; flex: 1; min-height: 0; border-radius: 3px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 220, 170, .07), transparent 60%),
+    linear-gradient(180deg, rgba(0, 0, 0, .08), rgba(0, 0, 0, .25));
+  box-shadow:
+    0 0 0 2px #a37a32, 0 0 0 4px #1e0d06, 0 0 0 5px rgba(217, 180, 95, .7),
+    inset 0 3px 10px rgba(0, 0, 0, .65),
+    inset 0 0 0 12px rgba(0, 0, 0, .14), inset 0 0 0 13px rgba(217, 180, 95, .28);
+}
+.door__panel--top { flex: .9; }
+.door__panel--mid { flex: 2.1; border-radius: 50% 50% 3px 3px / 16% 16% 3px 3px; }
+.door__panel--bot { flex: 1.1; }
+
+/* domed brass bosses along each panel's moulding */
+.door__studs {
+  --stud: radial-gradient(circle closest-side, #fff4c8 0, #ecc96c 30%, #b0832f 62%, #5a3a10 88%, transparent 100%);
+  position: absolute; inset: 20px; pointer-events: none;
+  background:
+    var(--stud) top center / 30px 14px repeat-x,
+    var(--stud) bottom center / 30px 14px repeat-x,
+    var(--stud) left center / 14px 30px repeat-y,
+    var(--stud) right center / 14px 30px repeat-y;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .7));
+}
+.door__panel--mid .door__studs {
+  top: 20%;
+  background:
+    var(--stud) bottom center / 30px 14px repeat-x,
+    var(--stud) left center / 14px 30px repeat-y,
+    var(--stud) right center / 14px 30px repeat-y;
+}
+
+/* L-shaped brass corner brackets */
+.door__bracket {
+  position: absolute; z-index: 1;
+  width: clamp(24px, 3vw, 38px); height: clamp(24px, 3vw, 38px);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .55));
+}
+.door__bracket--tl { top: 4px; left: 4px; }
+.door__bracket--tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.door__bracket--bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.door__bracket--br { bottom: 4px; right: 4px; transform: scale(-1, -1); }
+.door__panel--mid .door__bracket--tl, .door__panel--mid .door__bracket--tr { display: none; }
+
+/* lotus medallions */
+.door__medallion {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  width: clamp(44px, 6.5vw, 84px); height: clamp(44px, 6.5vw, 84px);
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .65));
+}
+
+/* brass astragal where the leaves meet */
+.door__astragal {
+  position: absolute; top: 0; bottom: 0; width: 9px; z-index: 2;
+  background: linear-gradient(90deg, #6e4c17, #f1d58a 45%, #b98a35 60%, #6e4c17);
+  box-shadow: 0 0 8px rgba(0, 0, 0, .6);
+}
+.door__astragal::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle closest-side, #fff2bf, #8a6420 80%, transparent) center top / 9px 46px repeat-y;
+}
+.door--left .door__astragal { right: 0; }
+.door--right .door__astragal { left: 0; }
+
+/* ring knockers flanking the plaque (wide screens) */
+.door__knocker { position: absolute; top: 50%; margin-top: -46px; width: 76px; height: 120px; z-index: 2; display: none; }
+.door--left .door__knocker { right: calc(var(--pw) / 2 + .5vw + 36px); }
+.door--right .door__knocker { left: calc(var(--pw) / 2 + .5vw + 36px); }
+.door__knocker-plate { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 52px; height: 52px; z-index: 1; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .65)); }
+.door__knocker-ring {
+  position: absolute; top: 30px; left: 50%; width: 70px; height: 70px; margin-left: -35px; border-radius: 50%;
+  background: radial-gradient(circle, transparent 0 26px, #6e4c17 26.5px, #f1d58a 29px, #c99a43 31px, #6e4c17 34px, transparent 34.5px);
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .6));
+  transform-origin: 50% 0;
+  animation: ringSway 5s ease-in-out infinite;
+}
+@keyframes ringSway { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+@media (min-width: 900px) { .door__knocker { display: block; } }
+
+/* ---------- invitation plaque (split across both leaves) ---------- */
+.door__plaque-clip { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.plaque {
+  position: absolute; top: 50%; width: var(--pw); translate: 0 -50%;
+  pointer-events: auto;
+  padding: 7px;
+  border-radius: 190px 190px 18px 18px;
+  background: linear-gradient(160deg, #f6e3a1, #b98a35 30%, #f1d58a 50%, #8a6420 75%, #e2c06e);
+  box-shadow: 0 0 0 1px #4a2e0c, 0 30px 70px rgba(0, 0, 0, .6), 0 0 60px rgba(241, 213, 138, .18);
+}
+.door--left .plaque { left: calc(50vw - var(--pw) / 2); }
+.door--right .plaque { left: calc(.5vw - var(--pw) / 2); }
+
+.plaque__inner {
+  padding: 2.3rem 1.3rem 1.8rem;
+  text-align: center;
+  border-radius: 183px 183px 12px 12px;
+  background: radial-gradient(circle at 50% 28%, #fffaf0, #f3e6c8 75%);
+  box-shadow:
+    inset 0 0 0 1px rgba(185, 138, 53, .8), inset 0 0 0 6px #fbf3e0, inset 0 0 0 7px rgba(217, 180, 95, .7),
+    inset 0 6px 18px rgba(94, 60, 20, .25);
+}
+.plaque__ml { margin: 0; color: var(--rani); font-size: 1.05rem; letter-spacing: .05em; }
+.plaque__lamp { width: 60px; height: 130px; margin: .7rem auto .3rem; display: block; }
+.plaque__names { font-family: var(--script); font-weight: 400; font-size: clamp(2.2rem, 9vw, 2.7rem); line-height: 1.15; margin: .2rem 0; color: var(--maroon); white-space: nowrap; }
+.plaque__names .amp { color: var(--gold); font-size: .8em; }
+.plaque__place { font-family: var(--display); text-transform: uppercase; letter-spacing: .3em; font-size: .74rem; color: var(--ink-soft); margin: .35rem 0 1.3rem; }
+
+/* The button exists once per leaf (each showing half), so hover/focus
+   effects must move both halves together or they split apart. */
+.plaque .btn,
+.plaque .btn:hover { transform: none; }
+.plaque .btn:focus-visible { outline: none; }
+.cover:has(.plaque .btn:hover) .plaque .btn,
+.cover:has(.plaque .btn:focus-visible) .plaque .btn {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, .55), 0 0 22px rgba(241, 213, 138, .55);
+}
+.cover:has(.plaque .btn:focus-visible) .plaque .btn {
+  box-shadow: 0 0 0 2px #fbf3e0, 0 0 0 4px var(--gold), 0 12px 28px -8px rgba(0, 0, 0, .55);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+  .door__leaf { padding: 8px; gap: 10px; }
+  .door__studs { inset: 14px; background-size: 22px 11px, 22px 11px, 11px 22px, 11px 22px; }
+  .door__panel--mid .door__studs { background-size: 22px 11px, 11px 22px, 11px 22px; }
+}
+@media (max-height: 640px) {
+  .plaque__lamp { width: 40px; height: 86px; }
+  .plaque__inner { padding-top: 1.6rem; }
+}
