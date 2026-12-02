@@ -17,6 +17,7 @@ export default function Footer() {
           {wedding.footer.line[1]}
         </p>
         <p className="ml footer__ml">{wedding.footer.ml}</p>
+        {wedding.footer.quote && <p className="footer__quote">“{wedding.footer.quote}”</p>}
       </div>
     </footer>
   );

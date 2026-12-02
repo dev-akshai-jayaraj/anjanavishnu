@@ -363,6 +363,11 @@ a { color: inherit; }
 .footer__names span { font-family: var(--serif); font-style: italic; font-size: .6em; }
 .footer__line { margin: 1.2rem 0 .6rem; font-style: italic; opacity: .9; }
 .footer__ml { margin: 0; color: var(--gold-2); font-size: .95rem; }
+.footer__quote {
+  margin: 1.6rem auto 3.5rem; padding-top: 1.2rem; max-width: 30ch;
+  border-top: 1px solid rgba(231, 199, 122, .3);
+  font-style: italic; font-size: 1.2rem; line-height: 1.5; color: var(--gold-2);
+}
 
 /* ---------- Lightbox ---------- */
 .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(28, 8, 12, .94); display: grid; place-items: center; padding: 3.5rem 1rem; animation: fade .3s ease; }

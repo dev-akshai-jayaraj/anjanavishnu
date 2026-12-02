@@ -7,14 +7,14 @@ export const wedding = {
     nameMl: "അഞ്ജന",
     relation: "D/o Mr. C. D. Manoharan",
     relation2: "& Mrs. Priya Manoharan",
-    home: "Channassery House, Vallivattom, Thrissur",
+    home: "Chanassery House, Vallivattom, Thrissur",
   },
   groom: {
     name: "Vishnu",
     nameMl: "വിഷ്ണു",
     relation: "S/o Mr. P. K. Vasudevan",
     relation2: "& Mrs. Bini Vasudevan",
-    home: "Pollonchery House, Padiyoor, Thrissur",
+    home: "Pollamchery House, Padiyoor, Thrissur",
   },
 
   dateLong: "Monday, 28 December 2026",
@@ -78,8 +78,9 @@ export const wedding = {
   ],
 
   footer: {
-    line: ["With love & best compliments from", "the families of Channassery House & Pollonchery House"],
+    line: ["With love & best compliments from", "the families of Chanassery House & Pollamchery House"],
     ml: "ഏവർക്കും സ്വാഗതം",
+    quote: "Your presence is our present; your blessings is our treasure.",
   },
 };
 
